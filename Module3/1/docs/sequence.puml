@@ -1,0 +1,60 @@
+@startuml sequence
+
+skinparam sequenceGroupBodyBackgroundColor #FFC04060
+skinparam sequenceReferenceBackgroundColor #FFC04060
+scale 2
+
+database Source as source
+participant Sender as s
+participant Receiver as r
+database Target as target
+
+== Startup ==
+
+activate s
+s -> r : <<fork>>
+activate r
+
+ref over s, r
+    Setup pipes
+    and buffers
+end ref
+
+== Transfer ==
+
+s <- r : **READY**
+loop for all files
+source <- s : <<open>>
+activate source
+source <- s : fstat
+s -> r : **FILEINFO**
+r -> target : <<open>>
+activate target
+s <- r : **ACK**
+loop until file transferred
+source <- s : read
+s -> r : **FILEDATA**
+r -> target : write
+s <- r : **ACK**
+end loop
+source <- s : <<close>>
+deactivate source
+s -> r : **FILEOVER**
+r -> target : <<close>>
+deactivate target
+s <- r : **ACK**
+end loop
+s -> r : **OVER**
+
+== Cleanup ==
+
+ref over s, r
+    Close pipes
+end ref
+
+s -> r : <<wait>>
+deactivate r
+s [hidden]-> s
+deactivate s
+
+@enduml

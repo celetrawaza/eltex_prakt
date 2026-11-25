@@ -1,0 +1,22 @@
+@startuml structs
+
+scale 2
+
+enum MessageType {
+    READY
+    FILEINFO
+    FILEDATA
+    FILEOVER
+    ACK
+    OVER
+}
+
+class Message {
+    struct MessageType type
+    char data[BUFFER_SIZE]
+    size_t data_length
+}
+
+MessageType -* Message
+
+@enduml
