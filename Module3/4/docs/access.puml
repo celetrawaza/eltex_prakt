@@ -1,0 +1,68 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+skinparam sequenceGroupBodyBackgroundColor #FFC04060
+skinparam sequenceReferenceBackgroundColor #FFC04060
+scale 2
+
+database "Shared\nmemory" as shm
+entity Semaphore as mut1
+participant Producer as prod
+participant Consumer as cons
+
+== Init ==
+
+prod -> shm : <<create>>
+activate shm
+
+== Lifecycle: producer ==
+
+loop for all shm space
+prod -> mut1 : <<lock>>
+mut1 --> prod : acquired
+activate mut1
+
+prod -> shm : write
+
+prod -> mut1 : <<unlock>>
+deactivate mut1
+prod -> prod : sleep
+
+end loop
+
+loop until shm consumed
+prod -> mut1 : <<lock>>
+mut1 --> prod : acquired
+activate mut1
+
+prod -> shm : read
+
+prod -> mut1 : <<unlock>>
+deactivate mut1
+prod -> prod : sleep
+
+end loop
+
+== Lifecycle: consumer ==
+
+loop until shm consumed
+cons -> mut1 : <<lock>>
+mut1 --> cons : acquired
+activate mut1
+
+cons -> shm : read
+cons -> shm : write
+
+cons -> mut1 : <<unlock>>
+deactivate mut1
+cons -> cons : sleep
+
+end loop
+
+== Cleanup ==
+
+prod -> shm : <<destroy>>
+deactivate shm
+
+
+@enduml
