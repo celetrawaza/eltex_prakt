@@ -1,0 +1,36 @@
+@startuml
+'https://plantuml.com/activity-diagram-beta
+
+scale 1.5
+
+start
+
+if (Есть другой\nброкер?) then (да)
+    :Сообщить о выходе; <<#pink>>
+    kill
+else (нет)
+    :Создать очередь;
+    while (Ожидать сообщение\nс приоритетом 1) is (есть)
+        switch (Тип сообщения?)
+        case (send)
+'            if (На topic\nесть подписки?) then (да)
+                :Разослать сообщение
+                соответствующим pid;
+'            else (нет)
+'            endif
+        case (subscribe)
+            :Добавить
+            подписку на topic;
+        case (unsubscribe)
+            :Удалить
+            подписку на topic;
+        endswitch
+    endwhile (Timeout/\nSIGINT)
+    :Разослать SIGINT
+    издателям и подписчикам;
+    :Удалить очередь;
+endif
+
+stop
+
+@enduml

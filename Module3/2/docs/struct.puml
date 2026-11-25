@@ -1,0 +1,35 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+'left to right direction
+
+package STC {
+    class cstr
+    class hmap <K, V>
+    class vec <T>
+}
+
+package roles {
+    object SubscriberTable {
+    }
+    object Subscribers {
+    }
+}
+
+package "standard library" as std {
+    class pid_t
+}
+
+hmap <-- SubscriberTable : <<bind>>\n<K -> cstr>
+' : <<bind>>\n<K -> cstr, V -> Subscribers>
+vec <-- Subscribers
+' : <<bind>>\n<T -> pid_t>
+
+SubscriberTable o- Subscribers
+Subscribers o- pid_t
+
+' alignment
+cstr -[hidden] hmap
+hmap -[hidden] vec
+
+@enduml
