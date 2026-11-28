@@ -1,0 +1,42 @@
+@startuml
+
+skinparam sequenceGroupBodyBackgroundColor #FFC04060
+skinparam sequenceReferenceBackgroundColor #FFC04060
+scale 1.5
+
+participant A as a
+entity "Socket\nof A" as socket
+'participant "B with\nsocket" as b
+
+== Init ==
+a -> socket : <<create>>
+activate socket
+== Main ==
+
+a -> socket : **PEER_AD**
+'a <- socket : **PEER_AD**
+
+loop until SIGTERM
+a -> socket : listen
+alt message received
+a <-- socket : **//MESSAGE//**
+note left : generic\nmessage
+a -> a : process payload
+else SIGINT
+a <-- socket : error
+a -> a : form payload
+a -> socket : **PEER_DATA**
+else SIGTERM
+a <-- socket : error
+break
+end break
+end alt
+end loop
+
+a -> socket : **PEER_OVER**
+
+== Cleanup ==
+a -> socket : <<destroy>>
+deactivate socket
+
+@enduml

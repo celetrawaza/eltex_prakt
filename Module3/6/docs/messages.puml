@@ -1,0 +1,25 @@
+@startuml
+
+scale 2
+
+class Message {
+    char* contents
+}
+
+enum MessageType {
+'    PEER_NEW
+    PEER_AD
+    PEER_OVER
+    PEER_DATA
+}
+
+Message *- MessageType
+
+note top : can be (sub)string
+
+'note left of MessageType::PEER_NEW
+'    may be equivalent
+'    to PEER_AD
+'end note
+
+@enduml
