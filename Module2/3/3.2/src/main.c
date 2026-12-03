@@ -24,7 +24,8 @@ int main(int argc, char *argv[]) {
     in_addr_t netmask = ip_addr_random();
     long n = strtol(argv[1], NULL, 10);
     if (argc >= 3) {
-        netmask = ip_mask_make(strtol(argv[2], NULL, 10));
+        // netmask = ip_mask_make(strtol(argv[2], NULL, 10));
+        netmask = ip_addr_parse(argv[2]);
     }
     if (argc >= 4) {
         gateway = ip_addr_parse(argv[3]);

@@ -71,8 +71,10 @@ Mode universal_operate(Mode mode, char *operation) {
             mode = mode_operate(mode, MODE_SUB, mode_multiply(roles, perms));
             break;
         case '=':
+            // save only perms of other roles
             mode = mode_operate(mode, MODE_INTERSECTION, mode_invert(roles_mentioned));
-            mode = mode_operate(mode, MODE_INTERSECTION, mode_multiply(roles, perms));
+            // add perms of mentioned roles
+            mode = mode_operate(mode, MODE_ADD, mode_multiply(roles, perms));
             break;
         default:
             // todo consider reporting error
