@@ -1,8 +1,10 @@
+#define _POSIX_C_SOURCE 200809L
 #include "loader.h"
 #include <dirent.h>
 #include <dlfcn.h>
 #include <stdio.h>
 #include <string.h>
+#include <limits.h>
 
 static const char *DIRNAME = ".";
 static const char *PREFIX = "lib";
