@@ -134,11 +134,14 @@ int test_deque_extraction_priority_closest() {
     queue_priority_t priority1 = priority_sparse_next();
     queue_priority_t priority2 = priority_sparse_next();
     queue_priority_t priority_got;
+    size_t size = length;
     while (priority2 != DEQUE_PRIORITY_MIN) {
         // test direct pop
         Deque__pop_closest_element(deque, priority1, &priority_got);
         assert(priority_got == priority1);
         check_ordering(deque);
+        size--;
+        assert(size == Deque__size(deque));
         // test mid pop
         /*
          * Едва стабильно!
@@ -155,6 +158,8 @@ int test_deque_extraction_priority_closest() {
             // accept either result, margin of error is +-1
             assert(priority_got == priority1 || priority_got == priority2);// || priority_got == mid+offset);
             check_ordering(deque);
+            size--;
+            assert(size == Deque__size(deque));
         }
         // iterate
         priority1 = priority2;
