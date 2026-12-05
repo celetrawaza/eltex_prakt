@@ -5,7 +5,9 @@
 
 #include "tests.h"
 
-static int set1[] = {1,2,3,5,67,2,41,4,534,6,4557,45,634,523,5,326,3,74,74,623,5,236,37,4};
+#define SET_SIZE 1000
+
+static int set[SET_SIZE];
 
 static int check_balance(TreeNode *node) {
     if (node == NULL) return 0;
@@ -23,9 +25,16 @@ static int comparator_int(void *a, void *b) {
     return out;
 }
 
+static int fill_values(int set[], size_t size, int max) {
+    for (int i = 0; i < size; i++) {
+        set[i] = rand() % max;
+    }
+}
+
 int test_binary_tree_lifecycle() {
-    int *values = set1;
-    size_t length = sizeof(set1) / sizeof(set1[0]);
+    int *values = set;
+    size_t length = sizeof(set) / sizeof(set[0]);
+    fill_values(values, length, length/10);
 
     Tree *tree = Tree__create(comparator_int);
 

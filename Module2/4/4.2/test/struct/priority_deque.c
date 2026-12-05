@@ -3,11 +3,15 @@
 #include <assert.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 #include "tests.h"
 
-static const int set1[] = {1,2,3,45,6,67,7,8,9,0,124,423,3564,};
-static const queue_priority_t set2[] = {1,2,3,45,6,67,7,8,9,0,1,2,1,};
+#define SET_SIZE 10000
+
+static int set_elements[SET_SIZE];
+static queue_priority_t set_priorities[SET_SIZE];
 
 static int check_ordering(Deque *self) {
     queue_priority_t last_priority = DEQUE_PRIORITY_MIN;
@@ -18,9 +22,23 @@ static int check_ordering(Deque *self) {
     return 0;
 }
 
+static int fill_values(int set[], size_t size, int max) {
+    for (int i = 0; i < size; i++) {
+        set[i] = rand() % max;
+    }
+}
+
+static int fill_priorities(queue_priority_t set[], size_t size) {
+    for (int i = 0; i < size; i++) {
+        set[i] = rand() % (DEQUE_PRIORITY_MAX - DEQUE_PRIORITY_MIN) + DEQUE_PRIORITY_MIN;
+    }
+}
+
 int test_deque_order() {
-    const int *values = set1;
-    size_t length = sizeof(set1) / sizeof(set1[0]);
+    srand(time(NULL));
+    int *values = set_elements;
+    size_t length = sizeof(set_elements) / sizeof(set_elements[0]);
+    fill_values(values, length, length/10);
     Deque *deque = Deque__create();
 
     size_t size = 0;
@@ -46,11 +64,14 @@ int test_deque_order() {
 }
 
 int test_deque_order_priority() {
-    const int *values = set1;
-    size_t length1 = sizeof(set1) / sizeof(set1[0]);
-    const queue_priority_t *priorities = set2;
-    size_t length2 = sizeof(set2) / sizeof(set2[0]);
-    size_t length = (length1 < length2) ? length1 : length2;
+    srand(time(NULL));
+    int *values = set_elements;
+    size_t length_values = sizeof(set_elements) / sizeof(set_elements[0]);
+    fill_values(values, length_values, length_values/10);
+    queue_priority_t *priorities = set_priorities;
+    size_t length2 = sizeof(set_priorities) / sizeof(set_priorities[0]);
+    fill_priorities(priorities, length2);
+    size_t length = (length_values < length2) ? length_values : length2;
     Deque *deque = Deque__create();
 
     size_t size = 0;

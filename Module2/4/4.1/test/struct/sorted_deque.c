@@ -3,11 +3,14 @@
 #include <assert.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 #include "tests.h"
 
-static int set1[] = {1,2,3,45,6,67,7,8,9,0,124,423,3564,};
-static int set2[] = {1,2,3,45,6,67,7,8,9,0,1,2,1,};
+#define SET_SIZE 1000
+
+static int set[SET_SIZE];
 #define OUT_OF_ORDER (-10000)
 
 static int check_ordering(Deque *self) {
@@ -25,36 +28,17 @@ static int comparator_int(void *a, void *b) {
     return out;
 }
 
-// int test_deque_order() {
-//     const int *values = set1;
-//     size_t length = sizeof(set1) / sizeof(set1[0]);
-//     Deque *deque = Deque__create();
-//
-//     size_t size = 0;
-//     // assert insert at start
-//     for (int i = 0; i < length; i++) {
-//         Deque__push(deque, &values[i]);
-//         check_ordering(deque);
-//         assert(deque->start->element == &values[i]);
-//         size++;
-//         assert(size == PDeque__size(deque));
-//     }
-//     // assert pop from end
-//     for (int i = 0; i < length; i++) {
-//         void *got = Deque__pop(deque);
-//         check_ordering(deque);
-//         assert(got == &values[i]);
-//         size--;
-//         assert(size == PDeque__size(deque));
-//     }
-//
-//     Deque__delete(deque);
-//     return 0;
-// }
+static int fill_values(int set[], size_t size, int max) {
+    for (int i = 0; i < size; i++) {
+        set[i] = rand() % max;
+    }
+}
 
 int test_deque_order() {
-    int *values = set2;
-    size_t length = sizeof(set2) / sizeof(set2[0]);
+    srand(time(NULL));
+    int *values = set;
+    size_t length = sizeof(set) / sizeof(set[0]);
+    fill_values(set, length, length/10);
     // const queue_priority_t *priorities = set2;
     // size_t length2 = sizeof(set2) / sizeof(set2[0]);
     Deque *deque = Deque__create(comparator_int);
