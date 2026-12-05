@@ -28,7 +28,7 @@ void Deque__push(Deque *self, void *element);
 void Deque__push_priority(Deque *self, void *element, queue_priority_t priority);
 void *Deque__pop(Deque *self);
 void *Deque__pop_select(Deque *self, Node* node);
-void *Deque__pop_closest_element(Deque *self, queue_priority_t priority);
+void * Deque__pop_closest_element(Deque *self, queue_priority_t priority, queue_priority_t *extracted_priority);
 size_t Deque__size(Deque *self);
 
 void Deque__splice(Deque *self, Node *node);

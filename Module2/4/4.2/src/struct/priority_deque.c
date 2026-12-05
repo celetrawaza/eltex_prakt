@@ -99,7 +99,9 @@ void *Deque__pop_select(Deque *self, Node *node) {
     return out;
 }
 
-void * Deque__pop_closest_element(Deque *self, queue_priority_t priority) {
+void * Deque__pop_closest_element(Deque *self, queue_priority_t priority, queue_priority_t *extracted_priority) {
+    queue_priority_t blank;
+    if (extracted_priority == NULL) {extracted_priority = &blank;}
     Node *node = Deque__search(self, priority);
     // skip equal priority
     while (node && node->priority >= priority) {
@@ -107,12 +109,14 @@ void * Deque__pop_closest_element(Deque *self, queue_priority_t priority) {
     }
     if (!node) {
         // just regular pop
+        *extracted_priority = self->end->priority;
         return Deque__pop_select(self, self->end);
     }
     // currently at wrong priority, backtrack
     node = node->prev;
     if (!node) {
         // at start, just pop start
+        *extracted_priority = self->start->priority;
         return Deque__pop_select(self, self->start);
     }
     // currently between nodes of unmatching priorities, compare
@@ -120,8 +124,10 @@ void * Deque__pop_closest_element(Deque *self, queue_priority_t priority) {
     int difprev = node->priority - priority;
     int difnext = priority - next->priority;
     if (difnext <= difprev) {
+        *extracted_priority = next->priority;
         return Deque__pop_select(self, next);
     }
+    *extracted_priority = node->priority;
     return Deque__pop_select(self, node);
 }
 

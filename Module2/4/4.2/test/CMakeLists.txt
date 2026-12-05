@@ -14,3 +14,4 @@ set_target_properties(4_2_tests PROPERTIES
 
 add_test(NAME 4_2.deque.insert.regular COMMAND 4_2_tests test_deque_order)
 add_test(NAME 4_2.deque.insert.priority COMMAND 4_2_tests test_deque_order_priority)
+add_test(NAME 4_2.deque.pop.priority.closest COMMAND 4_2_tests test_deque_extraction_priority_closest)
