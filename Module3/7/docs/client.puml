@@ -1,0 +1,49 @@
+@startuml
+
+scale 1.5
+
+start
+
+:Create socket;
+:Connect;
+:Prepare file descriptors;
+:Prepare mux;
+while ((keep_running)) is (true)
+    switch (mux)
+    case (//Interrupted//)
+        :keep_running=0;
+    case (User input)
+        switch (Input type)
+        case (File)
+            :Open file;
+            if (Success?) then (yes)
+                :Send contents;
+            else (no)
+                :Ignore;
+                ' <<#pink>>
+            endif
+            :Close file;
+        case (Quit)
+            :keep_running=0;
+        case (Other)
+            :Send text;
+        endswitch
+    case (Data from server)
+        switch (Message type)
+        case (//Connection closed//)
+            :keep_running=0;
+        case (Text)
+            :Print text;
+        case (File)
+                :Print file;
+                note right : write to\nstdout
+        endswitch
+    endswitch
+endwhile (false)
+:Close mux;
+:Close file descriptors;
+:Close socket;
+
+stop
+
+@enduml

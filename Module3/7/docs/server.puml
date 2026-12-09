@@ -1,0 +1,61 @@
+@startuml
+'https://plantuml.com/activity-diagram-beta
+
+scale 1.5
+
+partition main {
+start
+
+:Create server socket;
+:Bind;
+:Prepare file descriptors;
+:Prepare mux;
+while ((keep_running)) is (true)
+    switch (mux)
+    case (//Interrupted//)
+        :keep_running=0;
+    case (User input)
+        if (Quit?) then (yes)
+            :keep_running=0;
+        else (no)
+        endif
+    case (New client)
+        :Remember client fd;
+        :Register fd into mux;
+    case (Data from client)
+        switch (Message type)
+        case (//Connection closed//)
+        :Delete client; <<procedure>>
+        case (Data)
+            while (Select client fd) is (picked)
+                if (Is sender?) then (yes)
+                else (no)
+                    :Send copy;
+                    if (Success?) then (yes)
+                    else (no)
+                        :Delete client; <<procedure>>
+                    endif
+                endif
+            endwhile (over)
+        endswitch
+    endswitch
+endwhile (false)
+:Close mux;
+while (Select client fd) is (picked)
+    :Delete client; <<procedure>>
+endwhile (over)
+:Close file descriptors;
+:Close socket;
+
+stop
+}
+
+partition Delete client {
+    start
+    :Unregister fd from mux;
+    :Close client fd;
+    :Close client socket;
+    stop
+}
+
+@enduml
