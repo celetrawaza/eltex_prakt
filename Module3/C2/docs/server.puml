@@ -1,0 +1,80 @@
+@startuml
+'https://plantuml.com/activity-diagram-beta
+
+scale 1.5
+
+partition Сервер {
+start
+
+:Инициализировать СД;
+:Создать mux;
+while ((keep_running)) is (true)
+    switch (mux)
+    case (//Сигнал//)
+        :keep_running=0;
+    case (Ввод пользователя)
+        switch (Тип ввода?)
+        case (create_driver)
+            :Создать клиента; <<procedure>>
+            :Запомнить pid и два fd;
+        case (send_task)
+            :Отправить задачу;
+        case (get_status)
+            :Запросить статус;
+        case (get_drivers)
+            while (Выбрать клиента) is (есть)
+                :Запросить статус;
+            endwhile (нет)
+        case (delete_driver)
+            :Удалить клиента; <<procedure>>
+        case (quit)
+            :keep_running=0;
+        case (...)
+            ://Игнорировать//;
+        endswitch
+    case (Сообщение клиента)
+        switch (Тип сообщения?)
+        case (Завершение)
+            :Удалить клиента; <<procedure>>
+        case (Статус)
+            :Отобразить;
+        case (...)
+            ://Игнорировать//;
+        endswitch
+    endswitch
+endwhile (false)
+
+while (Выбрать клиента) is (есть)
+    :Удалить клиента; <<procedure>>
+endwhile (нет)
+
+:Очистить mux;
+:Очистить СД;
+
+stop
+}
+
+partition Создать клиента {
+    start
+    :pipe();
+    :fork();
+    if (pid?) then (родитель)
+        :Свой close();
+    else (дочерний)
+        :Свой close();
+        :Клиентский цикл; <<procedure>>
+        end
+    endif
+    :Добавить в mux;
+    stop
+}
+
+partition Удалить клиента {
+    start
+    :Удалить из mux;
+    :kill();
+    :Закрыть fd;
+    stop
+}
+
+@enduml

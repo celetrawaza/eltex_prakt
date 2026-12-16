@@ -1,0 +1,42 @@
+@startuml
+'https://plantuml.com/activity-diagram-beta
+
+partition Клиентский цикл {
+    start
+    :Очистить серверный mux;
+    :Очистить серверные СД;
+    :state=Available;
+    :Создать mux;
+    while ((keep_running)) is (true)
+        switch (mux)
+        case (//Сигнал//)
+            :keep_running=0;
+        case (Сообщение)
+            switch (Тип сообщения?)
+            case (Задача)
+                if (state?) then (Available)
+                    :Установить таймер;
+                    :Зарегистрировать
+                    таймер в mux;
+                    :state=Busy;
+                else (Busy)
+                    :Ответить статусом;
+                endif
+            case (Запрос статуса)
+                :Ответить статусом;
+            case (...)
+                ://Игнорировать//;
+            endswitch
+        case (Таймер)
+            :state=Available;
+        endswitch
+    endwhile (false)
+    :Очистить mux;
+    :Сообщить серверу
+    о завершении;
+    :Закрыть fd к серверу;
+    stop
+    note right : _exit()
+}
+
+@enduml
