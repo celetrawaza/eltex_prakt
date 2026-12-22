@@ -1,0 +1,125 @@
+meha@mlap ~ [SIGINT]> ~/scripts/nsexec gh auth login
+? Where do you use GitHub? GitHub.com
+! Did you know that expiring tokens can be requested with --expiring? Read more at https://gh.io/gh-expiring-tokens
+? How would you like to authenticate GitHub CLI? Login with a web browser
+? What is your preferred protocol for Git operations on this host? SSH
+? Upload your SSH public key to your GitHub account? Skip
+
+! One-time code (40D2-F6BA) copied to clipboard
+Press Enter to open https://github.com/login/device in your browser...
+[40783, Main Thread] WARNING: Failed to parse /home/meha/.config/gtk-3.0/settings.ini: Key file does not have group “Settings”: 'glib warning', file toolkit/xre/nsSigHandlers.cpp:244
+
+(firefox-developer-edition:40783): Gtk-WARNING **: 20:25:38.918: Failed to parse /home/meha/.config/gtk-3.0/settings.ini: Key file does not have group “Settings”
+✓ Authentication complete.
+- gh config set -h github.com git_protocol ssh
+✓ Configured git protocol
+✓ Logged in as celetrawaza
+meha@mlap ~> gh auth status
+github.com
+  ✓ Logged in to github.com account celetrawaza (keyring)
+  - Active account: true
+  - Git operations protocol: ssh
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo'
+meha@mlap ~> gh auth setup-git --hostname github.com
+meha@mlap ~> gh auth status
+github.com
+  ✓ Logged in to github.com account celetrawaza (keyring)
+  - Active account: true
+  - Git operations protocol: ssh
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo'
+meha@mlap ~> gh repo create --public testrepo
+^C⏎
+meha@mlap ~ [SIGINT]> ~/scripts/nsexec gh repo create --public testrepo
+GraphQL: Name already exists on this account (createRepository)
+meha@mlap ~ [1]> ~/scripts/nsexec gh repo create --public testrepo2
+✓ Created repository celetrawaza/testrepo2 on github.com
+  https://github.com/celetrawaza/testrepo2
+meha@mlap ~> mkdir testrepo2
+meha@mlap ~> cd testrepo2/
+meha@mlap ~/testrepo2> echo testrepo2 > README.md
+meha@mlap ~/testrepo2> git init -b main
+Initialized empty Git repository in /home/meha/testrepo2/.git/
+meha@mlap ~/testrepo2 (main)> git add .
+meha@mlap ~/testrepo2 (main)> git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.md
+
+meha@mlap ~/testrepo2 (main)> git config user.name celetrawaza
+meha@mlap ~/testrepo2 (main)> git config user.email "198874505+celetrawaza@users.noreply.github.com"
+meha@mlap ~/testrepo2 (main)> git remote add origin gitwork:celetrawaza/testrepo2.git
+meha@mlap ~/testrepo2 (main)> cat .git/config
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[user]
+	name = celetrawaza
+	email = 198874505+celetrawaza@users.noreply.github.com
+[remote "origin"]
+	url = gitwork:celetrawaza/testrepo2.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+meha@mlap ~/testrepo2 (main)> EDITOR=vim git commit
+[main (root-commit) 48d0176] first version
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+meha@mlap ~/testrepo2 (main)> git push -u origin main
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 240 bytes | 240.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To gitwork:celetrawaza/testrepo2.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+meha@mlap ~/testrepo2 (main)> cd
+meha@mlap ~> mkdir testrepo2_clone
+meha@mlap ~> cd testrepo2_clone/
+meha@mlap ~/testrepo2_clone> git clone https://github.com/celetrawaza/testrepo2.git .
+Cloning into '.'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 3 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (3/3), done.
+meha@mlap ~/testrepo2_clone (main)> ls
+README.md
+meha@mlap ~/testrepo2_clone (main)> git fetch
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Total 3 (delta 0), reused 3 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 252 bytes | 252.00 KiB/s, done.
+From https://github.com/celetrawaza/testrepo2
+   48d0176..fa2ef9a  main       -> origin/main
+meha@mlap ~/testrepo2_clone (main)> git log origin/main
+commit fa2ef9afaff01111bde7effbbeb8e23f75e37837 (origin/main, origin/HEAD)
+Author: celetrawaza <198874505+celetrawaza@users.noreply.github.com>
+Date:   Tue Dec 22 20:36:32 2026 +0700
+
+    modified
+
+commit 48d01768195425d5766d7747df0a02a3c6d32b5b (HEAD -> main)
+Author: celetrawaza <198874505+celetrawaza@users.noreply.github.com>
+Date:   Tue Dec 22 20:34:08 2026 +0700
+
+    first version
+meha@mlap ~/testrepo2_clone (main)> git diff main origin/main
+diff --git a/README.md b/README.md
+index 5a7a1d8..e247d6e 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,2 @@
+ testrepo2
++asdasd
+meha@mlap ~/testrepo2_clone (main)> git merge
+Updating 48d0176..fa2ef9a
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+meha@mlap ~/testrepo2_clone (main)> git diff main origin/main
+

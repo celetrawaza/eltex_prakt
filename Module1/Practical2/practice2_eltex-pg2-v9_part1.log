@@ -1,0 +1,204 @@
+root@eltex-practice2-pg2-v9:~# cat .ssh/authorized_keys
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFTpmEs1/XB1G5HrdqZFzj/35iOspztQ7Jye+NZHHgDp pcclient
+root@eltex-practice2-pg2-v9:~# ls -l .ssh
+total 4
+-rw------- 1 root root 90 Oct 14 11:08 authorized_keys
+root@eltex-practice2-pg2-v9:~# useradd -m -s /bin/bash user1
+root@eltex-practice2-pg2-v9:~# passwd user1
+New password:
+Retype new password:
+passwd: password updated successfully
+root@eltex-practice2-pg2-v9:~# man adduser
+root@eltex-practice2-pg2-v9:~# adduser user2
+info: Adding user `user2' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `user2' (1002) ...
+info: Adding new user `user2' (1002) with group `user2 (1002)' ...
+info: Creating home directory `/home/user2' ...
+info: Copying files from `/etc/skel' ...
+New password:
+Retype new password:
+passwd: password updated successfully
+Changing the user information for user2
+Enter the new value, or press ENTER for the default
+	Full Name []:
+	Room Number []:
+	Work Phone []:
+	Home Phone []:
+	Other []:
+Is the information correct? [Y/n]
+info: Adding new user `user2' to supplemental / extra groups `users' ...
+info: Adding user `user2' to group `users' ...
+root@eltex-practice2-pg2-v9:~# adduser user3
+info: Adding user `user3' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `user3' (1003) ...
+info: Adding new user `user3' (1003) with group `user3 (1003)' ...
+info: Creating home directory `/home/user3' ...
+info: Copying files from `/etc/skel' ...
+New password:
+Retype new password:
+passwd: password updated successfully
+Changing the user information for user3
+Enter the new value, or press ENTER for the default
+	Full Name []:
+	Room Number []:
+	Work Phone []:
+	Home Phone []:
+	Other []:
+Is the information correct? [Y/n]
+info: Adding new user `user3' to supplemental / extra groups `users' ...
+info: Adding user `user3' to group `users' ...
+root@eltex-practice2-pg2-v9:~# usermod -s /usr/sbin/nologin user3
+root@eltex-practice2-pg2-v9:~# su - user3
+This account is currently not available.
+root@eltex-practice2-pg2-v9:~# su -s /bin/bash - user3
+user3@eltex-practice2-pg2-v9:~$ logout
+root@eltex-practice2-pg2-v9:~# man addgroup
+root@eltex-practice2-pg2-v9:~# addgroup newgroup
+info: Selecting GID from range 1000 to 59999 ...
+info: Adding group `newgroup' (GID 1004) ...
+root@eltex-practice2-pg2-v9:~# for user in $(grep -E '^user' /etc/passwd | sed 's/:.*//'); do usermod -aG newgroup "$user"; done
+root@eltex-practice2-pg2-v9:~# groups $(grep -E '^user' /etc/passwd | sed 's/:.*//')
+user1 : user1 newgroup
+user2 : user2 users newgroup
+user3 : user3 users newgroup
+root@eltex-practice2-pg2-v9:~# mkdir /opt/share
+root@eltex-practice2-pg2-v9:~# chown :newgroup /opt/share
+root@eltex-practice2-pg2-v9:~# chmod g+srwx /opt/share
+root@eltex-practice2-pg2-v9:~# sudo -u user1 umask 0004
+sudo: umask: command not found
+root@eltex-practice2-pg2-v9:~# sudo -u user1 -i umask 0004
+root@eltex-practice2-pg2-v9:~# sudo -u user1 -i umask
+0002
+root@eltex-practice2-pg2-v9:~# echo "umask 0004" >> /home/user1/.bashrc
+root@eltex-practice2-pg2-v9:~# sudo -u user1 -i umask
+0002
+root@eltex-practice2-pg2-v9:~# su - user1
+user1@eltex-practice2-pg2-v9:~$ umask
+0004
+user1@eltex-practice2-pg2-v9:~$
+logout
+root@eltex-practice2-pg2-v9:~# for user in $(grep -E '^user' /etc/passwd | sed 's/:.*//'); do sudo -u $user rm -f /opt/share/file-*; sudo -u $user touch /opt/share/file-$user; done
+root@eltex-practice2-pg2-v9:~# for user in $(grep -E '^user' /etc/passwd | sed 's/:.*//'); do sudo -u $user rm -f /opt/share/file-*; sudo -u $user touch /opt/share/file-$user; done
+root@eltex-practice2-pg2-v9:~# chmod +t /opt/share
+root@eltex-practice2-pg2-v9:~# for user in $(grep -E '^user' /etc/passwd | sed 's/:.*//'); do sudo -u $user rm -f /opt/share/file-*; sudo -u $user touch /opt/share/file-$user; done
+rm: cannot remove '/opt/share/file-user3': Operation not permitted
+rm: cannot remove '/opt/share/file-user1': Operation not permitted
+rm: cannot remove '/opt/share/file-user3': Operation not permitted
+rm: cannot remove '/opt/share/file-user1': Operation not permitted
+rm: cannot remove '/opt/share/file-user2': Operation not permitted
+root@eltex-practice2-pg2-v9:~# for user in $(grep -E '^user' /etc/passwd | sed 's/:.*//'); do sudo -u $user rm -f /opt/share/file-*; sudo -u $user touch /opt/share/file-$user; done
+rm: cannot remove '/opt/share/file-user2': Operation not permitted
+rm: cannot remove '/opt/share/file-user3': Operation not permitted
+rm: cannot remove '/opt/share/file-user1': Operation not permitted
+rm: cannot remove '/opt/share/file-user3': Operation not permitted
+rm: cannot remove '/opt/share/file-user1': Operation not permitted
+rm: cannot remove '/opt/share/file-user2': Operation not permitted
+root@eltex-practice2-pg2-v9:~# chmod -t /opt/share
+root@eltex-practice2-pg2-v9:~# for user in $(grep -E '^user' /etc/passwd | sed 's/:.*//'); do sudo -u $user rm -f /opt/share/file-*; sudo -u $user touch /opt/share/file-$user; done
+root@eltex-practice2-pg2-v9:~# EDITOR=vim visudo -f /etc/sudoers.d/user1
+root@eltex-practice2-pg2-v9:~# cat /etc/sudoers.d/user1
+user1 ALL=(root) /usr/bin/dmesg
+root@eltex-practice2-pg2-v9:~# touch user2_dmesg
+root@eltex-practice2-pg2-v9:~# groupadd user2_dmesg
+root@eltex-practice2-pg2-v9:~# usermod -aG user2_dmesg user2
+root@eltex-practice2-pg2-v9:~# chmod 4750 user2_dmesg
+root@eltex-practice2-pg2-v9:~# chown :user2_dmesg user2_dmesg
+root@eltex-practice2-pg2-v9:~# ls -l user2_dmesg
+-rwx--x--- 1 root user2_dmesg 0 Dec  5 14:44 user2_dmesg
+root@eltex-practice2-pg2-v9:~# vim user2_dmesg
+root@eltex-practice2-pg2-v9:~# cp -p user2_dmesg /home/user2/
+root@eltex-practice2-pg2-v9:~# EDITOR=vim visudo -f /etc/sudoers.d/user2_dmesg_allow
+root@eltex-practice2-pg2-v9:~# cat /etc/sudoers.d/user2_dmesg_allow
+user2 ALL=(root) NOPASSWD: /home/user2/user2_dmesg
+root@eltex-practice2-pg2-v9:~# for user in $(grep -E '^user' /etc/passwd | sed 's/:.*//'); do chage -M 10 $user; done
+root@eltex-practice2-pg2-v9:~# vim /etc/motd
+root@eltex-practice2-pg2-v9:~# cat /etc/motd
+celetrawaza
+root@eltex-practice2-pg2-v9:~# rsync -a /etc/ /root/etc_backup
+root@eltex-practice2-pg2-v9:~# tar czf etc_backup.tar.gz etc_backup/
+root@eltex-practice2-pg2-v9:~# tar cjf etc_backup.tar.bzip2 etc_backup/
+root@eltex-practice2-pg2-v9:~# 7z a -mmt1 etc_backup.7z etc_backup/
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=en_US.UTF-8 Threads:2 OPEN_MAX:1024
+
+Scanning the drive:
+
+WARNING: errno=2 : No such file or directory
+etc_backup/os-release
+
+
+WARNING: errno=2 : No such file or directory
+etc_backup/resolv.conf
+
+
+WARNING: errno=2 : No such file or directory
+etc_backup/mtab
+
+244 folders, 1442 files, 38583495 bytes (37 MiB)
+
+Creating archive: etc_backup.7z
+
+Add new data to archive: 244 folders, 1442 files, 38583495 bytes (37 MiB)
+
+
+Files read from disk: 1429
+Archive size: 4649191 bytes (4541 KiB)
+
+Scan WARNINGS for files and folders:
+
+etc_backup/os-release : errno=2 : No such file or directory
+etc_backup/resolv.conf : errno=2 : No such file or directory
+etc_backup/mtab : errno=2 : No such file or directory
+----------------
+Scan WARNINGS: 3
+root@eltex-practice2-pg2-v9:~# du -bhcs etc_backup*
+2.3M	etc_backup
+4.5M	etc_backup.7z
+519K	etc_backup.tar.bzip2
+554K	etc_backup.tar.gz
+7.7M	total
+root@eltex-practice2-pg2-v9:~# date >> /etc/motd
+root@eltex-practice2-pg2-v9:~# rsync -a /etc/ /root/etc_backup
+root@eltex-practice2-pg2-v9:~# tar rzf etc_backup.tar.gz etc_backup/motd
+tar: Cannot update compressed archives
+Try 'tar --help' or 'tar --usage' for more information.
+root@eltex-practice2-pg2-v9:~#
+root@eltex-practice2-pg2-v9:~# tar czf - etc_backup/motd >> etc_backup.tar.gz
+root@eltex-practice2-pg2-v9:~# tar djf etc_backup.tar.bzip2 -C .
+etc_backup/motd: Mod time differs
+etc_backup/motd: Size differs
+root@eltex-practice2-pg2-v9:~# 7z x etc_backup.7z -o/root/etc_backup_7zip/
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=en_US.UTF-8 Threads:2 OPEN_MAX:1024
+
+Scanning the drive for archives:
+1 file, 4649191 bytes (4541 KiB)
+
+Extracting archive: etc_backup.7z
+--
+Path = etc_backup.7z
+Type = 7z
+Physical Size = 4649191
+Headers Size = 20433
+Method = LZMA2:24 BCJ
+Solid = +
+Blocks = 2
+
+Everything is Ok
+
+Folders: 244
+Files: 1442
+Size:       38583495
+Compressed: 4649191
+root@eltex-practice2-pg2-v9:~# tar xzif etc_backup.tar.gz -C /root/etc_backup_gzip/
+tar: /root/etc_backup_gzip: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+root@eltex-practice2-pg2-v9:~# mkdir /root/etc_backup_gzip/
+root@eltex-practice2-pg2-v9:~# tar xzif etc_backup.tar.gz -C /root/etc_backup_gzip/
+root@eltex-practice2-pg2-v9:~# diff etc_backup_{7zip,gzip}/etc_backup/motd
+1a2
+> Sat Dec  5 03:19:11 PM UTC 2026
