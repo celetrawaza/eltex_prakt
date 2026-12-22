@@ -1,0 +1,135 @@
+eltex-pg2-v9@eltex-2026-autumn:~$ touch ${USER}_part3.log
+eltex-pg2-v9@eltex-2026-autumn:~$ mkdir -p D1/D2/D3
+eltex-pg2-v9@eltex-2026-autumn:~$ touch D1/D2/file.txt
+eltex-pg2-v9@eltex-2026-autumn:~$ echo "qweasdzxc" >> D1/D2/file.txt
+eltex-pg2-v9@eltex-2026-autumn:~$ ln D1/D2/file.txt D1/D2/D3/hardlink.txt
+eltex-pg2-v9@eltex-2026-autumn:~$ ln -sr D1/D2/file.txt D1/D2/D3/softlink.txt
+eltex-pg2-v9@eltex-2026-autumn:~$ stat D1/D2/file.txt
+  File: D1/D2/file.txt
+  Size: 10        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,2	Inode: 169         Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1095/eltex-pg2-v9)   Gid: ( 1095/eltex-pg2-v9)
+Access: 2026-10-19 20:02:16.190091455 +0700
+Modify: 2026-10-19 20:02:20.254145981 +0700
+Change: 2026-10-19 20:02:25.870221336 +0700
+ Birth: 2026-10-19 20:02:16.190091455 +0700
+eltex-pg2-v9@eltex-2026-autumn:~$ stat D1/D2/D3/hardlink.txt
+  File: D1/D2/D3/hardlink.txt
+  Size: 10        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,2	Inode: 169         Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1095/eltex-pg2-v9)   Gid: ( 1095/eltex-pg2-v9)
+Access: 2026-10-19 20:02:16.190091455 +0700
+Modify: 2026-10-19 20:02:20.254145981 +0700
+Change: 2026-10-19 20:02:25.870221336 +0700
+ Birth: 2026-10-19 20:02:16.190091455 +0700
+eltex-pg2-v9@eltex-2026-autumn:~$ stat D1/D2/D3/softlink.txt
+  File: D1/D2/D3/softlink.txt -> ../file.txt
+  Size: 11        	Blocks: 0          IO Block: 4096   symbolic link
+Device: 254,2	Inode: 170         Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1095/eltex-pg2-v9)   Gid: ( 1095/eltex-pg2-v9)
+Access: 2026-10-19 20:02:29.978276455 +0700
+Modify: 2026-10-19 20:02:29.978276455 +0700
+Change: 2026-10-19 20:02:29.978276455 +0700
+ Birth: 2026-10-19 20:02:29.978276455 +0700
+eltex-pg2-v9@eltex-2026-autumn:~$ mv D1/D2/file.txt D1/
+eltex-pg2-v9@eltex-2026-autumn:~$ stat D1/D2/D3/hardlink.txt
+  File: D1/D2/D3/hardlink.txt
+  Size: 10        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,2	Inode: 169         Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1095/eltex-pg2-v9)   Gid: ( 1095/eltex-pg2-v9)
+Access: 2026-10-19 20:02:16.190091455 +0700
+Modify: 2026-10-19 20:02:20.254145981 +0700
+Change: 2026-10-19 20:02:52.514578884 +0700
+ Birth: 2026-10-19 20:02:16.190091455 +0700
+eltex-pg2-v9@eltex-2026-autumn:~$ stat D1/D2/D3/softlink.txt
+  File: D1/D2/D3/softlink.txt -> ../file.txt
+  Size: 11        	Blocks: 0          IO Block: 4096   symbolic link
+Device: 254,2	Inode: 170         Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1095/eltex-pg2-v9)   Gid: ( 1095/eltex-pg2-v9)
+Access: 2026-10-19 20:02:45.074479040 +0700
+Modify: 2026-10-19 20:02:29.978276455 +0700
+Change: 2026-10-19 20:02:29.978276455 +0700
+ Birth: 2026-10-19 20:02:29.978276455 +0700
+eltex-pg2-v9@eltex-2026-autumn:~$ cat D1/D2/D3/hardlink.txt
+qweasdzxc
+eltex-pg2-v9@eltex-2026-autumn:~$ cat D1/D2/D3/softlink.txt
+cat: D1/D2/D3/softlink.txt: No such file or directory
+eltex-pg2-v9@eltex-2026-autumn:~$ rm -r D1/D2/
+eltex-pg2-v9@eltex-2026-autumn:~$ find / -size +20M 2>/dev/null
+/usr/bin/x86_64-linux-gnu-lto-dump-12
+/usr/lib/gcc/x86_64-linux-gnu/12/lto1
+/usr/lib/gcc/x86_64-linux-gnu/12/cc1
+/usr/lib/x86_64-linux-gnu/libicudata.so.72.1
+/proc/kcore
+/boot/initrd.img-6.1.0-44-amd64
+/boot/initrd.img-6.1.0-50-amd64
+/boot/initrd.img-6.1.0-53-amd64
+/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@4f44ef78d53d4cd0a5555898b8d0015b-0000000000179b0c-000659e0105337c7.journal
+/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065be42e22b64e-29e46ef12bfd5644.journal~
+/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065b6e0461a953-e594878e03ffcfa9.journal~
+/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065c4bf168df91-94a074e01b8fde49.journal~
+/var/cache/apt/srcpkgcache.bin
+/var/cache/apt/pkgcache.bin
+/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_binary-amd64_Packages
+/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_source_Sources
+/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_i18n_Translation-en
+eltex-pg2-v9@eltex-2026-autumn:~$ du -bh $(find / -size +20M 2>/dev/null)
+31M	/usr/bin/x86_64-linux-gnu-lto-dump-12
+31M	/usr/lib/gcc/x86_64-linux-gnu/12/lto1
+32M	/usr/lib/gcc/x86_64-linux-gnu/12/cc1
+30M	/usr/lib/x86_64-linux-gnu/libicudata.so.72.1
+128T	/proc/kcore
+33M	/boot/initrd.img-6.1.0-44-amd64
+33M	/boot/initrd.img-6.1.0-50-amd64
+33M	/boot/initrd.img-6.1.0-53-amd64
+41M	/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@4f44ef78d53d4cd0a5555898b8d0015b-0000000000179b0c-000659e0105337c7.journal
+24M	/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065be42e22b64e-29e46ef12bfd5644.journal~
+32M	/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065b6e0461a953-e594878e03ffcfa9.journal~
+24M	/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065c4bf168df91-94a074e01b8fde49.journal~
+39M	/var/cache/apt/srcpkgcache.bin
+39M	/var/cache/apt/pkgcache.bin
+48M	/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_binary-amd64_Packages
+49M	/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_source_Sources
+32M	/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_i18n_Translation-en
+eltex-pg2-v9@eltex-2026-autumn:~$ find / -xdev -size +20M 2>/dev/null
+/usr/bin/x86_64-linux-gnu-lto-dump-12
+/usr/lib/gcc/x86_64-linux-gnu/12/lto1
+/usr/lib/gcc/x86_64-linux-gnu/12/cc1
+/usr/lib/x86_64-linux-gnu/libicudata.so.72.1
+/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@4f44ef78d53d4cd0a5555898b8d0015b-0000000000179b0c-000659e0105337c7.journal
+/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065be42e22b64e-29e46ef12bfd5644.journal~
+/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065b6e0461a953-e594878e03ffcfa9.journal~
+/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065c4bf168df91-94a074e01b8fde49.journal~
+/var/cache/apt/srcpkgcache.bin
+/var/cache/apt/pkgcache.bin
+/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_binary-amd64_Packages
+/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_source_Sources
+/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_i18n_Translation-en
+eltex-pg2-v9@eltex-2026-autumn:~$ du -bh $(find / -xdev -size +20M 2>/dev/null)
+31M	/usr/bin/x86_64-linux-gnu-lto-dump-12
+31M	/usr/lib/gcc/x86_64-linux-gnu/12/lto1
+32M	/usr/lib/gcc/x86_64-linux-gnu/12/cc1
+30M	/usr/lib/x86_64-linux-gnu/libicudata.so.72.1
+41M	/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@4f44ef78d53d4cd0a5555898b8d0015b-0000000000179b0c-000659e0105337c7.journal
+24M	/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065be42e22b64e-29e46ef12bfd5644.journal~
+32M	/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065b6e0461a953-e594878e03ffcfa9.journal~
+24M	/var/log/journal/8247b53b6ae84ae0ad9bb1c96113fd29/system@00065c4bf168df91-94a074e01b8fde49.journal~
+39M	/var/cache/apt/srcpkgcache.bin
+39M	/var/cache/apt/pkgcache.bin
+48M	/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_binary-amd64_Packages
+49M	/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_source_Sources
+32M	/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_i18n_Translation-en
+eltex-pg2-v9@eltex-2026-autumn:~$ find / -xdev -size +20M 2>/dev/null > ${USER}_part3_gt20M.log
+eltex-pg2-v9@eltex-2026-autumn:~$ find ~ -type f -mtime -1
+/home/eltex-pg2-v9/eltex-pg2-v9_part3_gt20M.log
+/home/eltex-pg2-v9/eltex-pg2-v9_part3.log
+/home/eltex-pg2-v9/D1/file.txt
+/home/eltex-pg2-v9/.bash_history
+eltex-pg2-v9@eltex-2026-autumn:~$ which find
+/usr/bin/find
+eltex-pg2-v9@eltex-2026-autumn:~$ file $(which find)
+/usr/bin/find: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=5545a6c7162d325fbe5ffabcbfe4e5521b66ce70, for GNU/Linux 3.2.0, stripped
+eltex-pg2-v9@eltex-2026-autumn:~$ file /boot/initrd.img*
+/boot/initrd.img-6.1.0-44-amd64: ASCII cpio archive (SVR4 with no CRC)
+/boot/initrd.img-6.1.0-50-amd64: ASCII cpio archive (SVR4 with no CRC)
+/boot/initrd.img-6.1.0-53-amd64: ASCII cpio archive (SVR4 with no CRC)

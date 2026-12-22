@@ -1,0 +1,159 @@
+eltex-pg2-v9@eltex-2026-autumn:~$ ls
+ls           lscpu        lsirq        lsmod        lsusb
+lsattr       lsfd         lslocks      lsns
+lsblk        lsinitramfs  lslogins     lsof
+lsb_release  lsipc        lsmem        lspci
+eltex-pg2-v9@eltex-2026-autumn:~$ $HIST
+$HISTCMD       $HISTFILE      $HISTSIZE
+$HISTCONTROL   $HISTFILESIZE
+eltex-pg2-v9@eltex-2026-autumn:~$ echo $HISTFILESIZE
+2000
+eltex-pg2-v9@eltex-2026-autumn:~$ ls .
+./             .bash_logout   .lesshst       .viminfo
+../            .bashrc        .profile
+.bash_history  .config/       .ssh/
+eltex-pg2-v9@eltex-2026-autumn:~$ export HISTTIMEFORMAT="%F "
+eltex-pg2-v9@eltex-2026-autumn:~$ history 3
+   25  2026-10-14 echo $HISTFILESIZE
+   26  2026-10-14 export HISTTIMEFORMAT="%F "
+   27  2026-10-14 history 3
+eltex-pg2-v9@eltex-2026-autumn:~$ date
+Wed Oct 14 03:28:22 PM +07 2026
+eltex-pg2-v9@eltex-2026-autumn:~$ history | grep date
+   28  2026-10-14 date
+   29  2026-10-14 history | grep date
+eltex-pg2-v9@eltex-2026-autumn:~$ grep date $HISTFILE
+eltex-pg2-v9@eltex-2026-autumn:~$ export PROMPT_COMMAND="history -a"
+eltex-pg2-v9@eltex-2026-autumn:~$ grep date $HISTFILE
+date
+history | grep date
+grep date $HISTFILE
+eltex-pg2-v9@eltex-2026-autumn:~$ qwertyasd
+bash: qwertyasd: command not found
+eltex-pg2-v9@eltex-2026-autumn:~$ history | grep qwe
+   33  2026-10-14 qwertyasd
+   34  2026-10-14 history | grep qwe
+eltex-pg2-v9@eltex-2026-autumn:~$ grep qwe $HISTFILE
+qwertyasd
+history | grep qwe
+eltex-pg2-v9@eltex-2026-autumn:~$ grep qwe $HISTFILE
+qwertyasd
+history | grep qwe
+grep qwe $HISTFILE
+eltex-pg2-v9@eltex-2026-autumn:~$ export DATE="$(date)"
+eltex-pg2-v9@eltex-2026-autumn:~$ echo $DATE
+Wed Oct 14 03:31:58 PM +07 2026
+eltex-pg2-v9@eltex-2026-autumn:~$ export DATE="$(date +%F)"
+eltex-pg2-v9@eltex-2026-autumn:~$ echo $DATE
+2026-10-14
+eltex-pg2-v9@eltex-2026-autumn:~$ export TIME="$(date +%T)"
+eltex-pg2-v9@eltex-2026-autumn:~$ echo $TIME
+15:32:45
+eltex-pg2-v9@eltex-2026-autumn:~$ export DATE_TIME="$DATE $TIME"
+eltex-pg2-v9@eltex-2026-autumn:~$ echo $DATE_TIME
+2026-10-14 15:32:45
+eltex-pg2-v9@eltex-2026-autumn:~$ ls /{bin,sbin}/*[0-9]*
+/bin/addr2line                   /bin/x86_64-linux-gnu-ar
+/bin/b2sum                       /bin/x86_64-linux-gnu-as
+/bin/base32                      /bin/x86_64-linux-gnu-c++filt
+/bin/base64                      /bin/x86_64-linux-gnu-cpp
+/bin/bunzip2                     /bin/x86_64-linux-gnu-cpp-12
+/bin/bzip2                       /bin/x86_64-linux-gnu-dwp
+/bin/bzip2recover                /bin/x86_64-linux-gnu-elfedit
+/bin/c89                         /bin/x86_64-linux-gnu-gcc
+/bin/c89-gcc                     /bin/x86_64-linux-gnu-gcc-12
+/bin/c99                         /bin/x86_64-linux-gnu-gcc-ar
+/bin/c99-gcc                     /bin/x86_64-linux-gnu-gcc-ar-12
+/bin/cpan5.36-x86_64-linux-gnu   /bin/x86_64-linux-gnu-gcc-nm
+/bin/cpp-12                      /bin/x86_64-linux-gnu-gcc-nm-12
+/bin/diff3                       /bin/x86_64-linux-gnu-gcc-ranlib
+/bin/enc2xs                      /bin/x86_64-linux-gnu-gcc-ranlib-12
+/bin/gcc-12                      /bin/x86_64-linux-gnu-gcov
+/bin/gcc-ar-12                   /bin/x86_64-linux-gnu-gcov-12
+/bin/gcc-nm-12                   /bin/x86_64-linux-gnu-gcov-dump
+/bin/gcc-ranlib-12               /bin/x86_64-linux-gnu-gcov-dump-12
+/bin/gcov-12                     /bin/x86_64-linux-gnu-gcov-tool
+/bin/gcov-dump-12                /bin/x86_64-linux-gnu-gcov-tool-12
+/bin/gcov-tool-12                /bin/x86_64-linux-gnu-gold
+/bin/grub-menulst2cfg            /bin/x86_64-linux-gnu-gp-archive
+/bin/grub-mkpasswd-pbkdf2        /bin/x86_64-linux-gnu-gp-collect-app
+/bin/grub-syslinux2cfg           /bin/x86_64-linux-gnu-gp-display-html
+/bin/h2ph                        /bin/x86_64-linux-gnu-gp-display-src
+/bin/h2xs                        /bin/x86_64-linux-gnu-gp-display-text
+/bin/i386                        /bin/x86_64-linux-gnu-gprof
+/bin/linux32                     /bin/x86_64-linux-gnu-gprofng
+/bin/linux64                     /bin/x86_64-linux-gnu-ld
+/bin/lto-dump-12                 /bin/x86_64-linux-gnu-ld.bfd
+/bin/md5sum                      /bin/x86_64-linux-gnu-ld.gold
+/bin/md5sum.textutils            /bin/x86_64-linux-gnu-lto-dump
+/bin/pdb3                        /bin/x86_64-linux-gnu-lto-dump-12
+/bin/pdb3.11                     /bin/x86_64-linux-gnu-nm
+/bin/perl5.36.0                  /bin/x86_64-linux-gnu-objcopy
+/bin/perl5.36-x86_64-linux-gnu   /bin/x86_64-linux-gnu-objdump
+/bin/ping4                       /bin/x86_64-linux-gnu-ranlib
+/bin/ping6                       /bin/x86_64-linux-gnu-readelf
+/bin/pl2pm                       /bin/x86_64-linux-gnu-size
+/bin/pod2html                    /bin/x86_64-linux-gnu-strings
+/bin/pod2man                     /bin/x86_64-linux-gnu-strip
+/bin/pod2text                    /sbin/dumpe2fs
+/bin/pod2usage                   /sbin/e2freefrag
+/bin/py3clean                    /sbin/e2fsck
+/bin/py3compile                  /sbin/e2image
+/bin/py3versions                 /sbin/e2label
+/bin/pydoc3                      /sbin/e2mmpstatus
+/bin/pydoc3.11                   /sbin/e2scrub
+/bin/pygettext3                  /sbin/e2scrub_all
+/bin/pygettext3.11               /sbin/e2undo
+/bin/python3                     /sbin/e4crypt
+/bin/python3.11                  /sbin/e4defrag
+/bin/sha1sum                     /sbin/fsck.ext2
+/bin/sha224sum                   /sbin/fsck.ext3
+/bin/sha256sum                   /sbin/fsck.ext4
+/bin/sha384sum                   /sbin/killall5
+/bin/sha512sum                   /sbin/mke2fs
+/bin/ssh-argv0                   /sbin/mkfs.ext2
+/bin/systemd-id128               /sbin/mkfs.ext3
+/bin/traceroute6                 /sbin/mkfs.ext4
+/bin/traceroute6.db              /sbin/resize2fs
+/bin/x86_64                      /sbin/tune2fs
+/bin/x86_64-linux-gnu-addr2line  /sbin/update-grub2
+eltex-pg2-v9@eltex-2026-autumn:~$ export PS1="\u@\H-$(date +%H-%M)>"
+eltex-pg2-v9@eltex-2026-autumn-15-40>export PS1="\u@\H-$(date +%H:%M)>"
+eltex-pg2-v9@eltex-2026-autumn-15:40>export PS1="\u@\H-$(date +%H:%M)> "
+eltex-pg2-v9@eltex-2026-autumn-15:40> bash
+eltex-pg2-v9@eltex-2026-autumn:~$
+exit
+eltex-pg2-v9@eltex-2026-autumn-15:40> bash --norc
+eltex-pg2-v9@eltex-2026-autumn-15:40> exit
+exit
+eltex-pg2-v9@eltex-2026-autumn-15:40> for m in {1..12}; do date -d "$(date +%Y)-$m-01" +%Y-%m; done
+2026-01
+2026-02
+2026-03
+2026-04
+2026-05
+2026-06
+2026-07
+2026-08
+2026-09
+2026-10
+2026-11
+2026-12
+eltex-pg2-v9@eltex-2026-autumn-15:40> for m in {1..12}; do format="$(date +%Y)-$m-01"; name="$(date -d $format +%Y-%m)"; echo $name; done
+2026-01
+2026-02
+2026-03
+2026-04
+2026-05
+2026-06
+2026-07
+2026-08
+2026-09
+2026-10
+2026-11
+2026-12
+eltex-pg2-v9@eltex-2026-autumn-15:40> for m in {1..12}; do format="$(date +%Y)-$m-01"; name="$(date -d $format +%Y-%m)"; mkdir "$name"; done
+eltex-pg2-v9@eltex-2026-autumn-15:40> ls
+2026-01  2026-04  2026-07  2026-10  eltex-pg2-v9_part.log
+2026-02  2026-05  2026-08  2026-11  history
+2026-03  2026-06  2026-09  2026-12  report_part1.txt
