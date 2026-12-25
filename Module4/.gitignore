@@ -1,0 +1,8 @@
+*.pcapng
+*.pcapng.gz
+*.odt
+*.odt#
+*.doc
+*.doc#
+*.docx
+*.docx#
