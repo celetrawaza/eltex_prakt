@@ -14,6 +14,6 @@ if [ -f "${M}/${TESTS}" ]; then
     scp "${M}/${TESTS}" "${TARGET_SCP}/"
     ssh -t "${TARGET}" "insmod ${TARGET_PATH}/${OBJKO} && bash '${TESTS}' && echo "Tests passed" || echo "Tests FAILED"; rmmod ${TARGET_PATH}/${OBJKO}"
 else
-    ssh -t "${TARGET}" "insmod ${TARGET_PATH}/${OBJKO} && \$SHELL -l && rmmod ${TARGET_PATH}/${OBJKO}" || { echo "Error removing module (possibly already removed)" ; }
+    ssh -t "${TARGET}" "insmod ${TARGET_PATH}/${OBJKO} && \$SHELL -l ; rmmod ${TARGET_PATH}/${OBJKO}" || { echo "Error removing module (possibly already removed)" ; }
 fi
 
