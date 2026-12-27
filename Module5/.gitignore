@@ -1,0 +1,13 @@
+.env
+.clangd
+
+*.ko
+*.o
+
+*.cmd
+*.symvers
+*.order
+*.mod.c
+*.mod
+
+.idea/
