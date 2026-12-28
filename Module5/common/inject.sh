@@ -10,7 +10,7 @@ TARGET_SCP="${TARGET}:${TARGET_PATH}"
 : "${TESTS=tests.sh}"
 
 scp "${M}/${OBJKO}" "${TARGET_SCP}/"
-if [ -f "${M}/${PAYLOAD}" ]; then
+if [ -f "${M}/${PAYLOAD-""}" ]; then
     scp "${M}/${PAYLOAD}" "${TARGET_SCP}/"
 fi
 if [ -f "${M}/${TESTS}" ]; then
