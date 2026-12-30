@@ -34,7 +34,19 @@ int signal_init() {
     return 0;
 }
 
-int main() {
+int main(int argc, char *argv[]) {
+    static const char * const DEFAULT_IFNAME = "lo";
+    const char *ifname = (argc < 2) ? DEFAULT_IFNAME : argv[1];
+
+    int filter = argc > 2;
+    unsigned short filter_port;
+    if (filter) {
+        int status = sscanf(argv[2], "%hu", &filter_port);
+        if (status <= 0) {
+            filter = 0;
+        }
+    }
+
     int sockfd = -1;
     unsigned char buffer[BUFFER_SIZE];
     struct sockaddr_in source_addr;
@@ -52,7 +64,7 @@ int main() {
 
     struct ifreq ifr;
     memset(&ifr, 0, sizeof(ifr));
-    strncpy(ifr.ifr_name, "lo", IFNAMSIZ - 1);
+    strncpy(ifr.ifr_name, ifname, IFNAMSIZ - 1);
 
     // Get interface index
     if (ioctl(sockfd, SIOCGIFINDEX, &ifr) == -1) {
@@ -65,7 +77,7 @@ int main() {
     memset(&sll, 0, sizeof(sll));
     sll.sll_family   = AF_PACKET;
     sll.sll_ifindex  = ifr.ifr_ifindex;
-    sll.sll_protocol = htons(ETH_P_ALL);
+    sll.sll_protocol = htons(ETH_P_IP);
 
     if (bind(sockfd, (struct sockaddr *)&sll, sizeof(sll)) == -1) {
         perror("bind");
@@ -79,7 +91,9 @@ int main() {
 
     // CAPTURE
 
-    printf("Listening for raw UDP packets...\n");
+    printf("Listening for raw UDP packets on interface %s...\n", ifname);
+    if (filter) printf("Filtering for port %hu\n", filter_port);
+    else printf("No port filter\n");
 
     while (keep_running) {
         // 2. Receive the raw packet (includes IP + UDP headers + payload)
@@ -113,6 +127,11 @@ int main() {
         struct udphdr *udp_header = (struct udphdr *)(buffer + eth_header_len + ip_header_len);
         unsigned int udp_header_len = sizeof(struct udphdr); // Always 8 bytes
 
+        // filter out port
+        if (filter) {
+            if (ntohs(udp_header->uh_sport) != filter_port && ntohs(udp_header->uh_dport) != filter_port) continue;
+        }
+
         // 5. Locate the payload
         unsigned char *payload = buffer + eth_header_len + ip_header_len + udp_header_len;
         unsigned int payload_len = packet_len - (eth_header_len + ip_header_len + udp_header_len);
@@ -125,8 +144,9 @@ int main() {
         //        payload_len,
         //        payload_len,
         //        payload);
-#define IPBUFSIZE 100
-        char srcbuf[IPBUFSIZE], dstbuf[IPBUFSIZE];
+#define ADDRBUFSIZE 100
+        char ip_srcbuf[ADDRBUFSIZE], ip_dstbuf[ADDRBUFSIZE],
+            mac_srcbuf[ADDRBUFSIZE], mac_dstbuf[ADDRBUFSIZE];
         struct sockaddr_in src = {0}, dst = {0};
         src.sin_family = AF_INET;
         src.sin_addr.s_addr = ip_header->saddr;
@@ -134,14 +154,18 @@ int main() {
         dst.sin_addr.s_addr = ip_header->daddr;
 
         // Convert both to strings (pass pointer to .sin_addr)
-        inet_ntop(AF_INET, &(src.sin_addr), srcbuf, INET_ADDRSTRLEN);
-        inet_ntop(AF_INET, &(dst.sin_addr), dstbuf, INET_ADDRSTRLEN);
+        inet_ntop(AF_INET, &(src.sin_addr), ip_srcbuf, INET_ADDRSTRLEN);
+        inet_ntop(AF_INET, &(dst.sin_addr), ip_dstbuf, INET_ADDRSTRLEN);
+
+        snprintf(mac_srcbuf, sizeof(mac_srcbuf), "%s", ether_ntoa((const struct ether_addr*)&eth_header->h_source));
+        snprintf(mac_dstbuf, sizeof(mac_dstbuf), "%s", ether_ntoa((const struct ether_addr*)&eth_header->h_dest));
 
         printf(
-            "Frame from MAC %s IP %s:%d -> Port %s:%d | Payload (%d bytes)\n",
-            ether_ntoa((const struct ether_addr*)&eth_header->h_source),
-            srcbuf, ntohs(udp_header->source),
-            dstbuf, ntohs(udp_header->dest),
+            "Frame from MAC %s IP %s:%d -> MAC %s IP %s:%d | Payload (%d bytes)\n",
+            mac_srcbuf,
+            ip_srcbuf, ntohs(udp_header->source),
+            mac_dstbuf,
+            ip_dstbuf, ntohs(udp_header->dest),
             payload_len
         );
     }
