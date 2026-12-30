@@ -1,5 +1,6 @@
 #include "ipc.h"
 
+#include <errno.h>
 #include <stddef.h>
 
 #ifdef USE_POSIX
@@ -23,7 +24,7 @@ union sem_type sem_create(union ipc_id id, int flags) { //, int perms) {
     union sem_type out;
     int flags_ = 0;
     flags_ |= (flags & IPC_CREAT) ? O_CREAT : 0;
-    out.sem = sem_open(id.name, flags_, IPC_PERMS, 0);
+    out.sem = sem_open(id.name, flags_, IPC_PERMS, 1);
     // perror("sem_create");
     return out;
 }
@@ -75,6 +76,7 @@ int shm_delete(union ipc_id id) {
 
 #include <sys/sem.h>
 #include <sys/shm.h>
+#include <stdio.h>
 
 union sem_type sem_create(union ipc_id id, int flags) {//, int perms) {
     union sem_type out;
@@ -92,12 +94,28 @@ int sem_delete(union ipc_id id) {
 }
 
 static int simple_semop(int id, short inc) {
-    struct sembuf opdef = {
-        .sem_num = 0,
-        .sem_op = inc,
-        .sem_flg = SEM_UNDO
-    };
-    return semop(id, &opdef, 1);
+    if (inc == SEM_LOCK) {
+        struct sembuf opdef[2] = {
+            {0,0,0},
+            {0,1,0}
+        };
+        return semop(id, opdef, 2);
+    }
+    if (inc == SEM_UNLOCK) {
+        struct sembuf opdef[1] = {
+            {0,-1,0}
+        };
+        return semop(id, opdef, 1);
+    }
+    fprintf(stderr, "Unknown semaphore operation %d\n", inc);
+    errno = EINVAL;
+    return -1;
+    // struct sembuf opdef = {
+    //     .sem_num = 0,
+    //     .sem_op = inc,
+    //     .sem_flg = SEM_UNDO
+    // };
+    // return semop(id, &opdef, 1);
 }
 
 int sem_operate(union sem_type id, short increment) {

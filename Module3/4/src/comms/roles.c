@@ -94,14 +94,14 @@ int producer(union ipc_id key) {
 
     union sem_type semid = sem_create(key, IPC_CREAT);
     // if (semid == -1) { perror("semget"); return 1; } // todo fix
-    if (sem_operate(semid, SEM_UNLOCK) == -1) {
-        if (errno == EINTR) {
-            fprintf(stderr, "Interrupted");
-            goto cleanup;
-        }
-        perror("semop unlock");
-        goto cleanup;
-    }
+    // if (sem_operate(semid, SEM_UNLOCK) == -1) {
+    //     if (errno == EINTR) {
+    //         fprintf(stderr, "Interrupted");
+    //         goto cleanup;
+    //     }
+    //     perror("semop unlock");
+    //     goto cleanup;
+    // }
     // union semun arg;
     // arg.val = 1;
     // if (semctl(semid, 0, SETVAL, arg) == -1) {
@@ -118,7 +118,7 @@ int producer(union ipc_id key) {
     do {
         if (sem_operate(semid, SEM_LOCK) == -1) {
             if (errno == EINTR) {
-                fprintf(stderr, "Interrupted");
+                fprintf(stderr, "Interrupted\n");
                 goto cleanup;
             }
             perror("semop lock");
@@ -149,7 +149,7 @@ int producer(union ipc_id key) {
     _continue:
         if (sem_operate(semid, SEM_UNLOCK) == -1) {
             if (errno == EINTR) {
-                fprintf(stderr, "Interrupted");
+                fprintf(stderr, "Interrupted\n");
                 goto cleanup;
             }
             perror("semop unlock");
@@ -165,7 +165,7 @@ int producer(union ipc_id key) {
     do {
         if (sem_operate(semid, SEM_LOCK) == -1) {
             if (errno == EINTR) {
-                fprintf(stderr, "Interrupted");
+                fprintf(stderr, "Interrupted\n");
                 goto cleanup;
             }
             perror("semop lock");
@@ -178,9 +178,12 @@ int producer(union ipc_id key) {
         if (last_block->count == 0 && last_block->next_block == 0 && last_block_index) {
             processed = 1;
         }
+
+        // sleep(5); // debug
+
         if (sem_operate(semid, SEM_UNLOCK) == -1) {
             if (errno == EINTR) {
-                fprintf(stderr, "Interrupted");
+                fprintf(stderr, "Interrupted\n");
                 goto cleanup;
             }
             perror("semop lock");
@@ -247,7 +250,7 @@ int consumer(union ipc_id key) {
     do {
         if (sem_operate(semid, SEM_LOCK) == -1) {
             if (errno == EINTR) {
-                fprintf(stderr, "Interrupted");
+                fprintf(stderr, "Interrupted\n");
                 goto cleanup;
             }
             perror("semop lock");
@@ -272,10 +275,12 @@ int consumer(union ipc_id key) {
         fprintf(stderr, "Block\t%d\tmin%d\tmax%d\n", last_block_index, min, max);
         last_block->count = 0;
 
+        // sleep(5); // debug
+
     _continue:
         if (sem_operate(semid, SEM_UNLOCK) == -1) {
             if (errno == EINTR) {
-                fprintf(stderr, "Interrupted");
+                fprintf(stderr, "Interrupted\n");
                 goto cleanup;
             }
             perror("semop lock");
