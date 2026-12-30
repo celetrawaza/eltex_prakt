@@ -168,17 +168,18 @@ int client_run(const char *address)
     printf("Connected to %s\n", address);
     printf("Commands: /quit, /file <path>\n");
 
+    fd_set master;
+    FD_ZERO(&master);
+    fd_set readfds;
+    // FD_ZERO(&readfds); // not needed
+
+    FD_SET(STDIN_FILENO, &master);
+    FD_SET(socket_fd, &master);
+
+    int max_fd = socket_fd > STDIN_FILENO ? socket_fd : STDIN_FILENO; // max()
+
     while (keep_running) {
-        fd_set readfds;
-
-        FD_ZERO(&readfds);
-
-        FD_SET(STDIN_FILENO, &readfds);
-        FD_SET(socket_fd, &readfds);
-
-        int max_fd = socket_fd > STDIN_FILENO
-            ? socket_fd
-            : STDIN_FILENO;
+        readfds = master;
 
         int ready = select(
             max_fd + 1,
